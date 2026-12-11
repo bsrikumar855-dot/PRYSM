@@ -26,19 +26,19 @@
     "test:scripts": "node --test \"scripts/**/*.test.mjs\""
   },
   "devDependencies": {
-    "@changesets/cli": "3.0.3",
-    "@commitlint/cli": "21.2.2",
-    "@commitlint/config-conventional": "21.2.2",
+    "@changesets/cli": "3.1.0",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
     "@types/node": "24.13.5",
-    "@vitest/coverage-v8": "5.0.3",
-    "eslint": "10.10.0",
-    "eslint-config-prettier": "10.1.8",
-    "globals": "17.12.0",
-    "prettier": "3.9.8",
-    "turbo": "2.10.13",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
+    "turbo": "2.11.13",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.70.0",
-    "vitest": "5.0.3"
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
   }
 }
