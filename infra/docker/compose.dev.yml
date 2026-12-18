@@ -19,7 +19,7 @@ services:
       retries: 30
 
   valkey:
-    image: valkey/valkey:9.1.2@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd
+    image: valkey/valkey:9.2.2@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91
     command: ['valkey-server', '--appendonly', 'yes', '--appendfsync', 'everysec', '--maxmemory-policy', 'noeviction']
     ports: ['127.0.0.1:6379:6379']
     volumes: ['valkey-data:/data']
@@ -29,7 +29,7 @@ services:
       retries: 30
 
   seaweedfs:
-    image: chrislusf/seaweedfs:4.47@sha256:ce9e796f1fe6f06968f4c04bdaf8f678dad9c8acdfef3d244133d71bfa6bf882
+    image: chrislusf/seaweedfs:4.57@sha256:ac75168c58bd25cb9a01ae7e41647373c53a20894ed5696f3aa2d17f12a29e6f
     command: ['server', '-dir=/data', '-s3', '-s3.port=8333', '-s3.config=/etc/seaweedfs/s3.json']
     ports: ['127.0.0.1:8333:8333']
     volumes:
@@ -42,7 +42,7 @@ services:
 
   # One-shot: creates the evidence bucket with Object Lock (ADR-0011) using the admin identity.
   seaweedfs-init:
-    image: amazon/aws-cli:2.37.3@sha256:83f8ffe939569070c5b66d22231862ab78718766d9d8e4c44ca84dd0be5569a5
+    image: amazon/aws-cli:2.43.7@sha256:7c55c4b0a46756763006bc78766dcbcbb30f1642f26a5ec73b31af255bff12bd
     depends_on:
       seaweedfs: { condition: service_healthy }
     environment:
@@ -57,7 +57,7 @@ services:
     restart: 'no'
 
   otel-lgtm:
-    image: grafana/otel-lgtm:0.33.1@sha256:d6c52678ab5b7144f27ae569fd778608121c0f4a10eb411983750a0d67c1fbe3
+    image: grafana/otel-lgtm:0.42.0@sha256:4985d774edb38c05314eb517b929af7464340d8e025e4aff789d395ca74281f1
     ports:
       - '127.0.0.1:3000:3000' # Grafana
       - '127.0.0.1:3100:3100' # Loki query API (used by scripts/verify-m0.mjs)
